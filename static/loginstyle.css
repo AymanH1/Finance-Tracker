@@ -1,0 +1,126 @@
+* {
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #F8FAFC;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    padding: 15px 24px;
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #E5E7EB;
+}
+
+.navbar h3 {
+    color: #1F2937;
+    font-weight: 500;
+}
+
+/* NAV LINKS */
+.login-register {
+    display: flex;
+    gap: 12px;
+}
+
+.login {
+    color: #2563EB;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.login:hover {
+    background-color: #EFF6FF;
+    color: #1D4ED8;
+}
+
+.register {
+    color: white;
+    background-color: #2563EB;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.register:hover {
+    background-color: #1D4ED8;
+}
+
+/* LOGIN LAYOUT */
+.login-container {
+    width: min(90%, 360px);
+    margin: 120px auto;
+    background: white;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+/* FORM */
+.login-container form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* INPUTS */
+.login-container input {
+    padding: 10px 12px;
+    border: 1px solid #E5E7EB;
+    border-radius: 6px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.login-container input:focus {
+    border-color: #2563EB;
+    box-shadow: 0 0 0 3px #EFF6FF;
+}
+
+/* BUTTON */
+.login-container button {
+    padding: 10px 12px;
+    border: none;
+    border-radius: 6px;
+    background-color: #2563EB;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.login-container button:hover {
+    background-color: #1D4ED8;
+}
+
+.extras {
+    font-size: 12px;
+    flex-direction: row;
+    margin: 20px;
+}
+
+.forgot {
+    font-size: 12px;
+}
+
+.noaccount {
+    font-size: 12px;
+    display: flex;
+    justify-content: center;
+}

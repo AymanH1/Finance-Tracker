@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href=" {{ url_for('static', filename='loginstyle.css') }} ">
+</head>
+<body>
+    <div class="navbar">
+        <h3>Finance Tracker</h3>
+        <div class="login-register">
+            <a class="login" href="{{ url_for('login') }}">Login</a>
+            <a class="register" href="{{ url_for('register') }}">Register</a>
+        </div>
+    </div>
+    <div class="login-container">
+        <h1>Login</h1>
+        <form action="/login" method="POST">
+            <input type="text" placeholder="Username" name="username">
+            <input type="password" placeholder="Password" name="password">
+            <a class="forgot" href="idkyet">Forgot password?</a>
+            <button type="submit">Login</button>
+            <a class="noaccount" href="{{ url_for('register') }}">Don't have an account? Register</a>
+        </form>
+    </div>
+</body>
+</html>
