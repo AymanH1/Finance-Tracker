@@ -4,20 +4,171 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboardstyle.css') }}">
 </head>
 <body>
-    <label for="category">Category</label>
-    <select name="category" id="category" required>
-        <option value="Food">Food</option>
-        <option value="Housing">Housing</option>
-        <option value="Transport">Transport</option>
-        <option value="Bills">Bills</option>
-        <option value="Shopping">Shopping</option>
-        <option value="Entertainment">Entertainment</option>
-        <option value="Health">Health</option>
-        <option value="Income">Income</option>
-        <option value="Savings">Savings / Investments</option>
-        <option value="Other">Other</option>
-    </select>
+    <div class="all">
+
+        <div class="navbar">
+            <div class="allleft">
+                <div class="info">
+                    <i class="fa-solid fa-user"></i>
+                    <div class="usericon">
+                        <h3>Welcome, {{ username }}</h3>
+                        <h5>Salary: £{{ net_salary }}</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="buttons">
+                <div class="icons">
+                    <button id="settings">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                    <div class="menu">
+                        <a href="#">Settings</a>
+                        <a href="{{ url_for('logout') }}">Log Out</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="firstrow">
+
+            <div class="sidebar">
+                <div class="budget">
+                    <h4>Budget for {{ month_name }} {{ year }}</h4>
+                    <h1>£{{ monthly }}</h1>
+                </div>
+                <nav class="buttonsas">
+                    <a href="{{ url_for('dashboard') }}">Spendings</a>
+                    <a href="{{ url_for('statistics') }}">Statistics</a>
+                    <a href="{{ url_for('transactions') }}">Transaction History</a>
+                </nav>
+                <div class="yearbar">
+                    <a href="{{ url_for('dashboard', month=month, year=year-1) }}" class="yearbtn">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </a>
+                    <div class="yeartext">{{ year }}</div>
+                    <a href="{{ url_for('dashboard', month=month, year=year+1) }}" class="yearbtn">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </a>
+                </div>
+                <div class="monthbar">
+                    {% for i, name in [(1,'Jan'),(2,'Feb'),(3,'Mar'),(4,'Apr'),(5,'May'),(6,'Jun'),
+                                       (7,'Jul'),(8,'Aug'),(9,'Sep'),(10,'Oct'),(11,'Nov'),(12,'Dec')] %}
+                    <a href="{{ url_for(request.endpoint, month=i, year=year) }}"
+                       class="{{ 'active' if month == i else '' }} {{ 'disabled' if (year > current_year) or (year == current_year and i > current_month) else '' }}">
+                        {{ name }}
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="rightside">
+                <div class="budgettracking">
+                    <div class="inner">
+                        <h2>Spending for {{ month_name }} {{ year }}</h2>
+                        <div class="donut-row">
+                            <div class="donut" style="--needs: {{ needs }}; --wants: {{ wants }}; --savings: {{ savings }};">
+                                <div class="donut-inner">
+                                    <h3>£{{ savings + wants + needs }}</h3>
+                                    <p>Total</p>
+                                </div>
+                            </div>
+                            <div class="stats">
+                                <ul>
+                                    <li>Needs</li>
+                                    <li>Wants</li>
+                                    <li>Savings</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="upcomingbills">
+                    <div class="innerbills">
+                        <h2>Upcoming Bills</h2>
+                        <h5>Bills due in the next 30 days: £{{ bills_amount }}</h5>
+                        {% if bills %}
+                            {% for bill in bills %}
+                                <div class="bill">
+                                    <h3>{{ bill["name"] }}</h3>
+                                    <p>Due day: {{ bill["day"] }} {{ month_name }} {{ year }}</p>
+                                    <p style="margin-bottom: 10px;">Amount: £{{ bill["amount"] }}</p>
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                            <p>No bills yet, set bills date in <a href="{{ url_for('manage') }}">Manage</a></p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="moneygraph">
+                <h2>Spending flow for {{ year }}</h2>
+                <img src="data:image/png;base64,{{ graph }}" />
+            </div>
+
+            <div class="row">
+                <div class="savinggoals">
+                    <h2>Savings Wallet</h2>
+                    <h3 style="color: white;">Total Savings: £{{ wallet }}</h3>
+                    {% if saving_goals %}
+                        <div class="savinggoals-grid">
+                            {% for goal in saving_goals %}
+                            <div class="singlegoal">
+                                <h4>{{ goal.name }}</h4>
+                                <p>£{{ goal.current_amount }} / £{{ goal.target_amount }}</p>
+                                <div class="progressbar">
+                                    <div class="progressfill savings-fill"
+                                         style="width: {{ ((goal.current_amount / goal.target_amount) * 100) if goal.target_amount else 0 }}%">
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p>No savings goals yet. <a href="{{ url_for('goals') }}">Create one.</a></p>
+                    {% endif %}
+                </div>
+
+                <div class="spendings">
+                    <h3 class="title">Spending Split for {{ month_name }} {{ year }}</h3>
+                    <h5>Needs</h5><h2 class="needs">£{{ needs }}</h2>
+                    <h5>Wants</h5><h2 class="wants">£{{ wants }}</h2>
+                    <h5>Savings</h5><h2 class="savings">£{{ savings }}</h2>
+                </div>
+            </div>
+
+            <div class="cards">
+                <div class="totalbudget">
+                    <h5>Total Budget for {{ month_name }} {{ year }}</h5>
+                    <h2>£{{ monthly }}</h2>
+                </div>
+                <div class="spent">
+                    <h5>Spent in {{ month_name }} {{ year }}</h5>
+                    <h2>£{{ needs + wants }}</h2>
+                </div>
+                <div class="remaining">
+                    <h5>Remaining for {{ month_name }} {{ year }}</h5>
+                    <h2>£{{ remaining }}</h2>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="bottombar">
+            <div class="items">
+                <a href="{{ url_for('dashboard') }}"><h4>Dashboard</h4></a>
+                <a href="{{ url_for('goals') }}"><h4>Goals</h4></a>
+                <a href="{{ url_for('manage') }}"><h4>Manage</h4></a>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>

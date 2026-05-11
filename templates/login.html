@@ -17,11 +17,15 @@
     <div class="login-container">
         <h1>Login</h1>
         <form action="/login" method="POST">
-            <input type="text" placeholder="Username" name="username">
-            <input type="password" placeholder="Password" name="password">
-            <a class="forgot" href="idkyet">Forgot password?</a>
+            <input type="email" placeholder="Email" name="email" required>
+            <input type="password" placeholder="Password" name="password" required>
             <button type="submit">Login</button>
             <a class="noaccount" href="{{ url_for('register') }}">Don't have an account? Register</a>
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <p class="error">{{ messages[0] }}</p>
+                {% endif %}
+            {% endwith %}
         </form>
     </div>
 </body>

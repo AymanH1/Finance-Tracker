@@ -8,7 +8,6 @@ body {
     background-color: #F8FAFC;
 }
 
-/* NAVBAR */
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -26,7 +25,6 @@ body {
     font-weight: 500;
 }
 
-/* NAV LINKS */
 .login-register {
     display: flex;
     gap: 12px;
@@ -56,4 +54,38 @@ body {
 
 .register:hover {
     background-color: #1D4ED8;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 10px 15px;
+    }
+
+    .navbar h3 {
+        font-size: 18px;
+    }
+
+    .login-register {
+        gap: 8px;
+    }
+
+    .login, .register {
+        padding: 4px 8px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        padding: 8px 10px;
+    }
+
+    .navbar h3 {
+        font-size: 16px;
+    }
+
+    .login, .register {
+        padding: 3px 6px;
+        font-size: 12px;
+    }
 }

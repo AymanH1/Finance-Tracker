@@ -1,0 +1,446 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+* {
+    font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #1d2040;
+    min-height: 100vh;
+    padding: 1rem 1rem 6rem;
+    color: white;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.22); border-radius: 3px; }
+
+.all {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.main {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #2c325c;
+    padding: 1.1rem 1.5rem;
+    border-radius: 1.25rem;
+    border: 1.5px solid rgba(255,255,255,0.08);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.35);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.navbar:hover {
+    border-color: rgba(255,255,255,0.22);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    transform: translateY(-3px);
+}
+
+.info {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    color: white;
+}
+
+.info > i {
+    font-size: 1.3rem;
+    background: rgba(255,255,255,0.08);
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: background 0.2s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.info:hover > i {
+    background: rgba(255,255,255,0.15);
+    transform: scale(1.1);
+}
+
+.usericon h3 { font-size: 0.95rem; font-weight: 600; letter-spacing: 0.01em; }
+.usericon h5 { font-size: 0.78rem; font-weight: 400; color: rgba(255,255,255,0.55); margin-top: 1px; }
+
+.icons { position: relative; }
+
+.icons button {
+    background: rgba(255,255,255,0.07);
+    border: 1.5px solid rgba(255,255,255,0.08);
+    color: white;
+    font-size: 1.05rem;
+    cursor: pointer;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.icons button:hover {
+    background: rgba(255,255,255,0.16);
+    border-color: rgba(255,255,255,0.22);
+    transform: rotate(30deg) scale(1.12);
+}
+
+.menu {
+    display: none;
+    position: absolute;
+    top: 120%;
+    right: 0;
+    background: #1e2347;
+    border: 1.5px solid rgba(255,255,255,0.22);
+    border-radius: 0.85rem;
+    min-width: 150px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    z-index: 100;
+}
+
+.menu.show { display: block; }
+
+.menu a {
+    display: block;
+    padding: 0.8rem 1rem;
+    color: white;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.menu a:hover { background: rgba(255,255,255,0.08); }
+
+
+.sidebar {
+    width: 220px;
+    min-height: 650px;
+    background: #2c325c;
+    border-radius: 1.3rem;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    border: 1.5px solid rgba(255,255,255,0.08);
+    box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+    flex-shrink: 0;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.sidebar:hover {
+    border-color: rgba(255,255,255,0.22);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    transform: translateY(-3px);
+}
+
+.budget { text-align: center; }
+
+.budget h4 {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+}
+
+.budget h1 { font-size: 2.4rem; }
+
+.yearbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+    color: white;
+}
+
+.yeartext {
+    font-size: 1rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.8);
+}
+
+.yearbtn {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    padding: 0.3rem 0.6rem;
+    border-radius: 0.5rem;
+    transition: 0.2s ease;
+}
+
+.yearbtn:hover { background: rgba(255,255,255,0.1); color: white; }
+
+.buttonsas {
+    margin-top: auto;
+    margin-bottom: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.buttonsas a {
+    text-decoration: none;
+    color: rgba(255,255,255,0.7);
+    padding: 0.7rem;
+    border-radius: 0.7rem;
+    transition: 0.2s ease;
+    text-align: center;
+}
+
+.buttonsas a:hover { background: rgba(255,255,255,0.08); color: white; }
+
+.monthbar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+}
+
+.monthbar a {
+    text-decoration: none;
+    color: rgba(255,255,255,0.65);
+    text-align: center;
+    padding: 0.45rem;
+    border-radius: 0.6rem;
+    transition: 0.2s ease;
+}
+
+.monthbar a:hover { background: rgba(255,255,255,0.08); color: white; }
+.monthbar a.active { background: #4a54b3; color: white; }
+.monthbar a.disabled { pointer-events: none; opacity: 0.3; filter: grayscale(1); }
+
+
+.rightside {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+}
+
+.topcards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    width: 100%;
+}
+
+.infocard, .savingscard {
+    background: #2c325c;
+    border-radius: 1.3rem;
+    padding: 1.3rem;
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+    transition: 0.2s ease;
+    width: 100%;
+}
+
+.infocard:hover, .savingscard:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255,255,255,0.22);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+
+.infocard form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    width: 100%;
+}
+
+.infocard h4 {
+    margin-bottom: 20px;
+}
+
+.infocard input {
+    width: 100%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 0.8rem;
+    padding: 0.8rem;
+    color: white;
+    outline: none;
+}
+
+.infocard button {
+    width: 100%;
+    background: #4a54b3;
+    border: none;
+    padding: 0.8rem;
+    border-radius: 0.8rem;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.savingscard {
+    height: 220px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+.savingscard h1 { font-size: 4rem; }
+
+
+.bottombar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(44, 50, 92, 0.92);
+    backdrop-filter: blur(12px);
+    border-top: 1.5px solid rgba(255,255,255,0.08);
+    z-index: 200;
+}
+
+.bottomcards {
+    display: flex;
+    flex-direction: row;
+}
+
+.infocard {
+    margin: 20px;
+}
+
+.items {
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    padding: 1rem;
+}
+
+.items a {
+    text-decoration: none;
+    color: rgba(255,255,255,0.6);
+    transition: 0.2s ease;
+}
+
+.items a:hover { color: white; }
+
+.infocard a {
+    text-decoration: none;
+    color: #4fc3f7;
+}
+
+.innerbills {
+    margin: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.innerbills h2 {
+    display: flex;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    justify-content: center;
+}
+
+.innerbills h5 {
+    margin-top: 10px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 400;
+    font-size: 0.82rem;
+    text-align: center;
+}
+
+.innerbills p {
+    padding-top: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.remove {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border: solid 1px #4a54b3;
+    border-radius: 1.25rem;
+    padding: 1rem;
+    margin-top: 10px;
+}
+
+.bill {
+    display: flex;
+    flex-direction: column;
+}
+
+.remove h3 {
+    color: white;
+    margin: 0;
+}
+
+.remove p {
+    color: rgb(170, 168, 168);
+    margin: 2px 0;
+}
+
+.x {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.topcards p {
+    padding-top: 20px;
+    color: rgb(160, 44, 44);
+}
+
+.error {
+    display: flex;
+    justify-content: center;
+    color: rgb(160, 44, 44)
+}
+
+
+
+@media (max-width: 900px) {
+    .main {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .buttonsas {
+        margin: 1.5rem 0;
+        flex-direction: row;
+        width: 100%;
+    }
+    
+    .buttonsas a { flex: 1; }
+
+    .topcards {
+        grid-template-columns: 1fr;
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    body { padding: 0.75rem 0.75rem 5rem; }
+
+    .navbar { padding: 1rem; }
+
+    .sidebar { padding: 1.25rem; }
+    
+    .monthbar { grid-template-columns: repeat(3, 1fr); }
+
+    .items { gap: 1.5rem; padding: 0.7rem 1rem; }
+    .items a h4 { font-size: 0.8rem; }
+    
+    .savingscard h1 { font-size: 3rem; }
+}

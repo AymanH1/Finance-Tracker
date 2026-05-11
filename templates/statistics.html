@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistics</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='statisticstyle.css') }}">
+</head>
+<body>
+<div class="all">
+
+    <div class="navbar">
+        <div class="allleft">
+            <div class="info">
+                <i class="fa-solid fa-user"></i>
+                <div class="usericon">
+                    <h3>Welcome, {{ username }}</h3>
+                    <h5>Salary: £{{ net_salary }}</h5>
+                </div>
+            </div>
+        </div>
+        <div class="buttons">
+            <div class="icons">
+                <button id="settings">
+                    <i class="fas fa-cog"></i>
+                </button>
+                <div class="menu">
+                    <a href="#">Settings</a>
+                    <a href="{{ url_for('logout') }}">Log Out</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="firstrow">
+
+        <div class="sidebar">
+            <div class="budget">
+                <h4>Budget for {{ month_name }} {{ year }}</h4>
+                <h1>£{{ monthly }}</h1>
+            </div>
+            <nav class="buttonsas">
+                <a href="{{ url_for('dashboard') }}">Spendings</a>
+                <a href="{{ url_for('statistics') }}">Statistics</a>
+                <a href="{{ url_for('transactions') }}">Transaction History</a>
+            </nav>
+            <div class="yearbar">
+                <a href="{{ url_for('statistics', month=month, year=year-1) }}" class="yearbtn">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </a>
+                <div class="yeartext">{{ year }}</div>
+                <a href="{{ url_for('statistics', month=month, year=year+1) }}" class="yearbtn">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+            </div>
+            <div class="monthbar">
+                {% for i in range(1, 13) %}
+                <a href="{{ url_for(request.endpoint, month=i, year=year) }}"
+                   class="{{ 'active' if month == i else '' }} {{ 'disabled' if (year > current_year) or (year == current_year and i > current_month) else '' }}">
+                    {{ ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][i-1] }}
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="rightside">
+
+            <div class="donut-charts-container">
+
+                <div class="budgettracking">
+                    <h2>Spending for {{ month_name }} {{ year }}</h2>
+                    <div class="donut-row">
+                        <div class="donut" style="--needs: {{ needs }}; --wants: {{ wants }}; --savings: {{ savings }};">
+                            <div class="donut-inner">
+                                <h3>£{{ savings + wants + needs }}</h3>
+                                <p>Total</p>
+                            </div>
+                        </div>
+                        <div class="stats">
+                            <ul>
+                                <li>Needs</li>
+                                <li>Wants</li>
+                                <li>Savings</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="savinggoals">
+                    <div class="summaryrow">
+                        <h2>Savings Wallet</h2>
+                        <h3>£{{ wallet }}</h3>
+                    </div>
+                    <div class="summaryrow">
+                        <h2>Spent this month</h2>
+                        <h3>£{{ needs + wants }}</h3>
+                    </div>
+                    <div class="summaryrow">
+                        <h2>Remaining</h2>
+                        <h3>£{{ remaining }}</h3>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="graphs-grid">
+                <div class="moneygraph">
+                    <h2>Total Spending</h2>
+                    <img src="data:image/png;base64,{{ graph }}">
+                </div>
+                <div class="moneygraph">
+                    <h2>Wants</h2>
+                    <img src="data:image/png;base64,{{ graph_wants }}">
+                </div>
+                <div class="moneygraph">
+                    <h2>Needs</h2>
+                    <img src="data:image/png;base64,{{ graph_needs }}">
+                </div>
+                <div class="moneygraph">
+                    <h2>Savings</h2>
+                    <img src="data:image/png;base64,{{ graph_savings }}">
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="bottombar">
+        <div class="items">
+            <a href="{{ url_for('dashboard') }}"><h4>Dashboard</h4></a>
+            <a href="{{ url_for('goals') }}"><h4>Goals</h4></a>
+            <a href="{{ url_for('manage') }}"><h4>Manage</h4></a>
+        </div>
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

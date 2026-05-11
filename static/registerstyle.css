@@ -8,7 +8,6 @@ body {
     background-color: #F8FAFC;
 }
 
-/* NAVBAR */
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -26,7 +25,6 @@ body {
     font-weight: 500;
 }
 
-/* NAV LINKS */
 .login-register {
     display: flex;
     gap: 12px;
@@ -58,7 +56,6 @@ body {
     background-color: #1D4ED8;
 }
 
-/* LOGIN LAYOUT */
 .register-container {
     width: min(90%, 360px);
     margin: 120px auto;
@@ -72,7 +69,6 @@ body {
     gap: 20px;
 }
 
-/* FORM */
 .register-container form {
     width: 100%;
     display: flex;
@@ -80,7 +76,6 @@ body {
     gap: 15px;
 }
 
-/* INPUTS */
 .register-container input {
     padding: 10px 12px;
     border: 1px solid #E5E7EB;
@@ -94,7 +89,6 @@ body {
     box-shadow: 0 0 0 3px #EFF6FF;
 }
 
-/* BUTTON */
 .register-container button {
     padding: 10px 12px;
     border: none;
@@ -113,4 +107,67 @@ body {
     font-size: 12px;
     display: flex;
     justify-content: center;
+}
+
+.error {
+    display: flex;
+    justify-content: center;
+    color: red;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 10px 15px;
+    }
+
+    .navbar h3 {
+        font-size: 18px;
+    }
+
+    .login-register {
+        gap: 8px;
+    }
+
+    .login, .register {
+        padding: 4px 8px;
+        font-size: 14px;
+    }
+
+    .register-container {
+        margin: 80px auto;
+        padding: 20px;
+        gap: 15px;
+    }
+
+    .register-container form {
+        gap: 12px;
+    }
+
+    .register-container input, .register-container button {
+        padding: 8px 10px;
+    }
+
+    .account {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        padding: 8px 10px;
+    }
+
+    .navbar h3 {
+        font-size: 16px;
+    }
+
+    .login, .register {
+        padding: 3px 6px;
+        font-size: 12px;
+    }
+
+    .register-container {
+        margin: 60px auto;
+        padding: 15px;
+    }
 }

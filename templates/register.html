@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
+    <title>Register</title>
     <link rel="stylesheet" href=" {{ url_for('static', filename='registerstyle.css') }} ">
 </head>
 <body>
@@ -17,10 +17,16 @@
     <div class="register-container">
         <h1>Register</h1>
         <form action="/register" method="POST">
-            <input type="text" placeholder="Username" name="username">
-            <input type="password" placeholder="Password" name="password">
+            <input type="text" placeholder="Username" name="username" required>
+            <input type="email" placeholder="Email" name="email" required>
+            <input type="password" placeholder="Password" name="password" required>
             <button type="submit">Register</button>
-            <a class="account" href="{{ url_for('login') }}">Have an account? Register</a>
+            <a class="account" href="{{ url_for('login') }}">Have an account? Login</a>
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <p class="error">{{ messages[0] }}</p>
+                {% endif %}
+            {% endwith %}
         </form>
     </div>
 </body>

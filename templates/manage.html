@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='mestyle.css') }}">
+</head>
+<body>
+
+<div class="all">
+
+    <div class="navbar">
+        <div class="info">
+            <i class="fa-solid fa-user"></i>
+            <div class="usericon">
+                <h3>Welcome, {{ username }}</h3>
+                <h5>Salary: £{{ net_salary }}</h5>
+            </div>
+        </div>
+        <div class="icons">
+            <button id="settings">
+                <i class="fas fa-cog"></i>
+            </button>
+            <div class="menu">
+                <a href="#">Settings</a>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="main">
+
+        <div class="sidebar">
+            <div class="budget">
+                <h4>Budget for {{ month_name }}</h4>
+                <h1>£{{ monthly }}</h1>
+            </div>
+            <nav class="buttonsas">
+                <a href="{{ url_for('dashboard') }}">Spendings</a>
+                <a href="{{ url_for('statistics') }}">Statistics</a>
+                <a href="{{ url_for('transactions') }}">Transaction History</a>
+            </nav>
+            <div class="yearbar">
+                <a href="{{ url_for('manage', month=month, year=year-1) }}" class="yearbtn">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </a>
+                <div class="yeartext">{{ year }}</div>
+                <a href="{{ url_for('manage', month=month, year=year+1) }}" class="yearbtn">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+            </div>
+            <div class="monthbar">
+                {% for i, name in [(1,'Jan'),(2,'Feb'),(3,'Mar'),(4,'Apr'),(5,'May'),(6,'Jun'),
+                                   (7,'Jul'),(8,'Aug'),(9,'Sep'),(10,'Oct'),(11,'Nov'),(12,'Dec')] %}
+                <a href="{{ url_for('manage', month=i, year=year) }}"
+                   class="{{ 'active' if month == i else '' }} {{ 'disabled' if (year > current_year) or (year == current_year and i > current_month) else '' }}">
+                    {{ name }}
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="rightside">
+
+            <div class="topcards">
+
+                <div class="infocard">
+                    <h4>Salary</h4>
+
+                    <form action="{{ url_for('manage', month=month, year=year) }}" method="POST">
+                        <input type="hidden" name="form_type" value="salary">
+
+                        <input type="number" name="salary" placeholder="Update salary">
+
+                        <button type="submit">Save Salary</button>
+                    </form>
+
+                    {% if error and error_form == "salary" %}
+                        <p class="error">{{ error }}</p>
+                    {% endif %}
+                </div>
+
+                <div class="infocard">
+                    <h4>Needs</h4>
+
+                    <form action="{{ url_for('manage', month=month, year=year) }}" method="POST">
+                        <input type="hidden" name="form_type" value="needs">
+
+                        <input type="number" name="needs" placeholder="Add needs spending">
+
+                        <button type="submit">Save Needs</button>
+                    </form>
+
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% for category, message in messages %}
+                            {% if category == "needs" %}
+                                <p class="error">{{ message }}</p>
+                            {% endif %}
+                        {% endfor %}
+                    {% endwith %}
+                </div>
+
+                <div class="infocard">
+                    <h4>Wants</h4>
+
+                    <form action="{{ url_for('manage', month=month, year=year) }}" method="POST">
+                        <input type="hidden" name="form_type" value="wants">
+
+                        <input type="number" name="wants" placeholder="Add wants spending">
+
+                        <button type="submit">Save Wants</button>
+                    </form>
+
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% for category, message in messages %}
+                            {% if category == "wants" %}
+                                <p class="error">{{ message }}</p>
+                            {% endif %}
+                        {% endfor %}
+                    {% endwith %}
+                </div>
+
+                <div class="infocard">
+                    <h4>Savings</h4>
+
+                    <form action="{{ url_for('manage', month=month, year=year) }}" method="POST">
+                        <input type="hidden" name="form_type" value="savings">
+
+                        <input type="number" name="savings_actual" placeholder="Add savings">
+
+                        <button type="submit">Save Savings</button>
+                    </form>
+
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% for category, message in messages %}
+                            {% if category == "savings" %}
+                                <p class="error">{{ message }}</p>
+                            {% endif %}
+                        {% endfor %}
+                    {% endwith %}
+                </div>
+            </div>
+
+            <div class="savingscard">
+                <div>
+                    <h4>Monthly Budget</h4>
+                    <h1>£{{ monthly }}</h1>
+                </div>
+            </div>
+
+            <div class="bottomcards">
+
+                <div class="infocard">
+                    <h4>Add a monthly bill</h4>
+                    <form action="{{ url_for('manage', month=month, year=year) }}" method="POST">
+                        <input type="text" name="billsname" placeholder="Name of bill">
+                        <input type="number" name="billsday" placeholder="Bill due day">
+                        <input type="number" name="billsamount" placeholder="Amount for bill">
+                        <button type="submit">Save Bill</button>
+                    </form>
+                </div>
+
+                <div class="infocard">
+                    <h4>Manage bills</h4>
+                    <div class="innerbills">
+                        <h2>Upcoming Bills</h2>
+                        <h5>Bills due in the next 30 days: £{{ bills_amount }}</h5>
+                        {% if bills %}
+                            {% for bill in bills %}
+                            <div class="remove">
+                                <div class="bill">
+                                    <h3>{{ bill["name"] }}</h3>
+                                    <p>Due day: {{ bill["day"] }} {{ month_name }} {{ year }}</p>
+                                    <p>Amount: £{{ bill["amount"] }}</p>
+                                </div>
+                                <div class="x">
+                                    <form action="/delete_bill/{{ bill['id'] }}" method="POST">
+                                        <button type="submit">X</button>
+                                    </form>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <p>No bills yet, you can create monthly bills on this page</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="infocard">
+                    <h4>Transfer to Savings Goal</h4>
+                    <p>Wallet balance: £{{ wallet }}</p>
+                    <br>
+                    {% if saving_goals %}
+                        <form action="{{ url_for('manage', month=month, year=year) }}" method="POST">
+                            <label>Choose saving goal</label>
+                            <select name="savings_name">
+                                {% for goal in saving_goals %}
+                                    <option value="{{ goal.name }}">{{ goal.name }}</option>
+                                {% endfor %}
+                            </select>
+                            <input type="number" name="savings" placeholder="Amount to transfer">
+                            <button type="submit">Transfer</button>
+                        </form>
+                    {% else %}
+                        <p>No savings goals yet. <a href="{{ url_for('goals') }}">Create one.</a></p>
+                    {% endif %}
+                    {% with messages = get_flashed_messages(with_categories=True) %}
+                        {% for category, message in messages %}
+                            {% if category == "blah" %}
+                            <p class="error">{{ message }}</p>
+                            {% endif %}
+                        {% endfor %}
+                    {% endwith %}
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="bottombar">
+        <div class="items">
+            <a href="{{ url_for('dashboard') }}"><h4>Dashboard</h4></a>
+            <a href="{{ url_for('goals') }}"><h4>Goals</h4></a>
+            <a href="{{ url_for('manage') }}"><h4>Manage</h4></a>
+        </div>
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

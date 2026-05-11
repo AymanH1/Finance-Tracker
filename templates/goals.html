@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goals</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='goalsstyle.css') }}">
+</head>
+<body>
+    <div class="all">
+
+        <div class="navbar">
+            <div class="allleft">
+                <div class="info">
+                    <i class="fa-solid fa-user"></i>
+                    <div class="usericon">
+                        <h3>Welcome, {{ username }}</h3>
+                        <h5>Salary: £{{ net_salary }}</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="buttons">
+                <div class="icons">
+                    <button id="settings">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                    <div class="menu">
+                        <a href="#">Settings</a>
+                        <a href="{{ url_for('logout') }}">Log Out</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main">
+
+            <div class="sidebar">
+                <div class="budget">
+                    <h4>Budget for {{ month_name }}</h4>
+                    <h1>£{{ monthly }}</h1>
+                </div>
+                <nav class="buttonsas">
+                    <a href="{{ url_for('dashboard') }}">Spendings</a>
+                    <a href="{{ url_for('statistics') }}">Statistics</a>
+                    <a href="{{ url_for('transactions') }}">Transaction History</a>
+                </nav>
+                <div class="yearbar">
+                    <a href="{{ url_for('goals', month=month, year=year-1) }}" class="yearbtn">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </a>
+                    <div class="yeartext">{{ year }}</div>
+                    <a href="{{ url_for('goals', month=month, year=year+1) }}" class="yearbtn">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </a>
+                </div>
+                <div class="monthbar">
+                    {% for i, name in [(1,'Jan'),(2,'Feb'),(3,'Mar'),(4,'Apr'),(5,'May'),(6,'Jun'),
+                                       (7,'Jul'),(8,'Aug'),(9,'Sep'),(10,'Oct'),(11,'Nov'),(12,'Dec')] %}
+                    <a href="{{ url_for(request.endpoint, month=i, year=year) }}"
+                       class="{{ 'active' if month == i else '' }} {{ 'disabled' if (year > current_year) or (year == current_year and i > current_month) else '' }}">
+                        {{ name }}
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="rightside">
+
+                <div class="pagetitle">
+                    <h2>Saving Goals for {{ month_name }}</h2>
+                    <p>Set how much you want to save across needs, wants, and savings this month.</p>
+                </div>
+
+                <div class="goalcards">
+
+                    <div class="goalcard">
+                        <div class="goalcard-header">
+                            <span class="dot needs-dot"></span>
+                            <h4>Needs Goal</h4>
+                        </div>
+
+                        <p class="current">Current: <span class="needs-val">£{{ needs }}</span></p>
+
+                        <form action="{{ url_for('goals', month=month, year=year) }}" method="POST">
+                            <input type="hidden" name="form_type" value="needs">
+
+                            <input type="number" name="needs_goal"
+                                placeholder="Set needs goal"
+                                value="{{ goals.needs if goals.needs else '' }}">
+
+                            <button type="submit">Save</button>
+                        </form>
+
+                        {% with messages = get_flashed_messages(with_categories=true) %}
+                            {% for category, message in messages %}
+                                {% if category == "needs" %}
+                                    <p class="error">{{ message }}</p>
+                                {% endif %}
+                            {% endfor %}
+                        {% endwith %}
+
+                        {% if goals.needs %}
+                        <div class="progressbar">
+                            <div class="progressfill needs-fill"
+                                style="width: {{ [((needs / goals.needs) * 100), 100] | min }}%">
+                            </div>
+                        </div>
+                        <p class="progresslabel">£{{ needs }} / £{{ goals.needs }}</p>
+                        {% endif %}
+                    </div>
+
+
+                    <div class="goalcard">
+                        <div class="goalcard-header">
+                            <span class="dot wants-dot"></span>
+                            <h4>Wants Goal</h4>
+                        </div>
+
+                        <p class="current">Current: <span class="wants-val">£{{ wants }}</span></p>
+
+                        <form action="{{ url_for('goals', month=month, year=year) }}" method="POST">
+                            <input type="hidden" name="form_type" value="wants">
+
+                            <input type="number" name="wants_goal"
+                                placeholder="Set wants goal"
+                                value="{{ goals.wants if goals.wants else '' }}">
+
+                            <button type="submit">Save</button>
+                        </form>
+
+                        {% with messages = get_flashed_messages(with_categories=true) %}
+                            {% for category, message in messages %}
+                                {% if category == "wants" %}
+                                    <p class="error">{{ message }}</p>
+                                {% endif %}
+                            {% endfor %}
+                        {% endwith %}
+
+                        {% if goals.wants %}
+                        <div class="progressbar">
+                            <div class="progressfill wants-fill"
+                                style="width: {{ [((wants / goals.wants) * 100), 100] | min }}%">
+                            </div>
+                        </div>
+                        <p class="progresslabel">£{{ wants }} / £{{ goals.wants }}</p>
+                        {% endif %}
+                    </div>
+
+
+                    <div class="goalcard">
+                        <div class="goalcard-header">
+                            <span class="dot savings-dot"></span>
+                            <h4>Create a New Savings Goal</h4>
+                        </div>
+
+                        <p class="current">Wallet balance: <span class="savings-val">£{{ wallet }}</span></p>
+
+                        <form action="{{ url_for('goals', month=month, year=year) }}" method="POST">
+                            <input type="hidden" name="form_type" value="savings">
+
+                            <input type="text" name="savings_goal_name"
+                                placeholder="What are you saving for">
+
+                            <input type="number" name="savings_goal"
+                                placeholder="Target amount">
+
+                            <button type="submit">Create</button>
+                        </form>
+
+                        {% with messages = get_flashed_messages(with_categories=true) %}
+                            {% for category, message in messages %}
+                                {% if category == "savings" %}
+                                    <p class="error">{{ message }}</p>
+                                {% endif %}
+                            {% endfor %}
+                        {% endwith %}
+                    </div>
+
+                </div>
+
+                <div class="summarycard">
+                    <h3>{{ month_name }} Summary</h3>
+                    <div class="summaryrow">
+                        <span>Total Budget</span>
+                        <span class="white">£{{ monthly }}</span>
+                    </div>
+                    <div class="summaryrow">
+                        <span>Total Spent</span>
+                        <span class="red">£{{ needs + wants }}</span>
+                    </div>
+                    <div class="summaryrow">
+                        <span>Savings Wallet</span>
+                        <span class="green">£{{ wallet }}</span>
+                    </div>
+                    <div class="summaryrow">
+                        <span>Remaining</span>
+                        <span class="green">£{{ remaining }}</span>
+                    </div>
+                </div>
+
+                <div class="savinggoals">
+                    <h2>Your Savings Goals</h2>
+                    {% if saving_goals %}
+                        <div class="savinggoals-grid">
+                            {% for goal in saving_goals %}
+                            <div class="singlegoal">
+                                <h4>{{ goal.name }}</h4>
+                                <p>£{{ goal.current_amount }} / £{{ goal.target_amount }}</p>
+                                <div class="progressbar">
+                                    <div class="progressfill savings-fill"
+                                         style="width: {{ ((goal.current_amount / goal.target_amount) * 100) if goal.target_amount else 0 }}%">
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p>No savings goals yet. Create one above.</p>
+                    {% endif %}
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="bottombar">
+            <div class="items">
+                <a href="{{ url_for('dashboard') }}"><h4>Dashboard</h4></a>
+                <a href="{{ url_for('goals') }}"><h4>Goals</h4></a>
+                <a href="{{ url_for('manage') }}"><h4>Manage</h4></a>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

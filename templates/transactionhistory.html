@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction History</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='transactionhistory.css') }}">
+</head>
+
+<body>
+
+<div class="all">
+
+    <div class="navbar">
+
+        <div class="allleft">
+            <div class="info">
+                <i class="fa-solid fa-user"></i>
+
+                <div class="usericon">
+                    <h3>Welcome, {{ username }}</h3>
+                    <h5>Salary: £{{ gross }}</h5>
+                </div>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <div class="icons">
+
+                <button id="settings">
+                    <i class="fas fa-cog"></i>
+                </button>
+
+                <div class="menu">
+                    <a href="#">Settings</a>
+                    <a href="{{ url_for('logout') }}">Log Out</a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="maincontent">
+
+        <div class="historycard">
+
+            <h2>Transaction History</h2>
+
+            <div class="historytable">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Month</th>
+                            <th>Year</th>
+                            <th>Needs</th>
+                            <th>Wants</th>
+                            <th>Savings</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for r in rows %}
+                        <tr>
+                            <td>{{ r.month }}</td>
+                            <td>{{ r.year }}</td>
+                            <td>£{{ r.needs }}</td>
+                            <td>£{{ r.wants }}</td>
+                            <td>£{{ r.savings }}</td>
+                            <td>£{{ r.needs + r.wants + r.savings }}</td>
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="bottombar">
+
+    <div class="items">
+        <a href="{{ url_for('dashboard') }}"><h4>Dashboard</h4></a>
+        <a href="{{ url_for('goals') }}"><h4>Goals</h4></a>
+        <a href="{{ url_for('manage') }}"><h4>Manage</h4></a>
+    </div>
+
+</div>
+
+<script>
+    const settingsBtn = document.getElementById("settings");
+    const menu = document.querySelector(".menu");
+
+    settingsBtn.addEventListener("click", () => {
+        menu.classList.toggle("show");
+    });
+
+    window.addEventListener("click", (e) => {
+        if (!e.target.closest(".icons")) {
+            menu.classList.remove("show");
+        }
+    });
+</script>
+
+</body>
+</html>
